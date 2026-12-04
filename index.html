@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聆行 隐私政策</title>
+<style>
+  :root { --fg:#1a1c1e; --muted:#5a6166; --accent:#0f766e; --bg:#f6f8f7; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+         line-height:1.75; }
+  .wrap { max-width:820px; margin:0 auto; padding:32px 20px 64px; }
+  header { border-bottom:2px solid var(--accent); padding-bottom:16px; margin-bottom:24px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  .meta { color:var(--muted); font-size:13px; }
+  h2 { font-size:19px; margin:32px 0 10px; color:var(--accent); }
+  p, li { font-size:15px; }
+  ul { padding-left:22px; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:14px; }
+  th, td { border:1px solid #d9e2df; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#e8eeec; }
+  .note { background:#fff; border-left:4px solid var(--accent); padding:12px 14px; border-radius:4px; }
+  a { color:var(--accent); }
+  footer { margin-top:40px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>聆行 隐私政策</h1>
+    <div class="meta">应用包名：com.lingxing.echopathm1 &nbsp;|&nbsp; 生效日期：2026 年 12 月 4 日</div>
+  </header>
+
+  <p>聆行（以下简称"本应用"）尊重并保护用户隐私。本政策说明本应用如何处理与您有关的信息。</p>
+
+  <h2>一、我们收集的信息</h2>
+  <p>本应用<strong>不收集、不上传、不共享</strong>您的个人身份信息，无账号体系，不需要登录。</p>
+  <p>在您使用过程中，本应用会在设备本地处理以下数据：</p>
+  <ul>
+    <li><strong>相机画面</strong>：用于实时识别前方障碍物、读取文字。画面仅在设备内存中处理，识别完成后即丢弃，不上传服务器、不保存到相册。</li>
+    <li><strong>麦克风音频</strong>：仅在您主动发起语音指令（长按音量上键或点击"说话"按钮）时采集，用于识别指令内容。语音识别由操作系统提供的语音识别服务完成，音频不保存。</li>
+    <li><strong>加速度计数据</strong>：用于判断您处于行走还是静止状态，以减少误播报。数据不离开设备。</li>
+    <li><strong>本机诊断数据（可选）</strong>：应用会在应用沙箱内保存少量识别结果与缩略图，用于改进识别效果。这些数据仅保存在设备本地，可在"诊断"页一键清空，不会自动上传。</li>
+  </ul>
+
+  <h2>二、权限使用说明</h2>
+  <table>
+    <tr><th>权限</th><th>用途</th><th>是否必需</th></tr>
+    <tr><td>相机（CAMERA）</td><td>拍摄前方画面，本地识别障碍</td><td>是（核心功能）</td></tr>
+    <tr><td>麦克风（MICROPHONE）</td><td>语音指令识别</td><td>否（可拒绝，拒绝后无法使用语音指令）</td></tr>
+    <tr><td>加速度计（ACCELEROMETER）</td><td>判断行走/静止状态</td><td>否（可拒绝，拒绝后误报可能增多）</td></tr>
+  </table>
+
+  <h2>三、第三方服务</h2>
+  <ul>
+    <li>语音识别：调用操作系统提供的语音识别能力，其数据处理适用系统及华为的隐私声明。</li>
+    <li>本应用不集成广告、统计、推送等第三方 SDK，不向第三方提供您的信息。</li>
+  </ul>
+
+  <h2>四、数据存储与删除</h2>
+  <ul>
+    <li>本应用不建立用户档案，不存储您的个人信息。</li>
+    <li>本地诊断数据可在应用内"诊断 → 清空回灌"删除，或卸载应用后自动清除。</li>
+  </ul>
+
+  <h2>五、未成年人保护</h2>
+  <p>本应用不面向未成年人单独提供服务，也不收集未成年人个人信息。</p>
+
+  <h2>六、政策更新</h2>
+  <p>若本政策发生变更，我们会在应用内或本页面公示更新后的政策与生效日期。</p>
+
+  <h2>七、联系我们</h2>
+  <p>如对本隐私政策有任何疑问，请通过
+    <a href="https://github.com/zou080610/echopath-privacy/issues">GitHub Issues</a> 联系我们。</p>
+
+  <div class="note">
+    开发者：邹诗铜 &nbsp;|&nbsp; 应用：聆行（HarmonyOS）
+  </div>
+
+  <footer>本页面托管于 GitHub Pages。</footer>
+</div>
+</body>
+</html>
