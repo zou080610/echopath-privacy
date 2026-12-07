@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聆行（Android）隐私政策</title>
+<style>
+  :root { --fg:#1a1c1e; --muted:#5a6166; --accent:#0f766e; --bg:#f6f8f7; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+         line-height:1.75; }
+  .wrap { max-width:820px; margin:0 auto; padding:32px 20px 64px; }
+  header { border-bottom:2px solid var(--accent); padding-bottom:16px; margin-bottom:24px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  .meta { color:var(--muted); font-size:13px; }
+  h2 { font-size:19px; margin:32px 0 10px; color:var(--accent); }
+  p, li { font-size:15px; }
+  ul { padding-left:22px; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:14px; }
+  th, td { border:1px solid #d9e2df; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#e8eeec; }
+  .note { background:#fff; border-left:4px solid var(--accent); padding:12px 14px; border-radius:4px; }
+  a { color:var(--accent); }
+  footer { margin-top:40px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>聆行（Android）隐私政策</h1>
+    <div class="meta">应用包名：com.lingxing.echopath &nbsp;|&nbsp; 版本：1.7.8 &nbsp;|&nbsp; 生效日期：2026-12-07</div>
+  </header>
+
+  <p>聆行（以下简称"本应用"）尊重并保护用户隐私。本政策说明本应用如何处理与您有关的信息。</p>
+
+  <h2>一、我们收集哪些信息</h2>
+  <p>本应用没有账号体系，不需要登录，不会收集姓名、手机号、身份证号等个人身份信息。</p>
+  <ul>
+    <li><strong>相机画面</strong>：用于实时识别前方障碍物、读取文字。在设备内存中完成检测/分类/OCR，识别完成后即丢弃。<strong>默认不保存</strong>；只有您主动开启「本机诊断数据」后，才会在应用沙箱内保存少量调试帧/缩略图。默认不上传。</li>
+    <li><strong>麦克风音频</strong>：用于在设备本地识别车喇叭、警笛、狗叫、喊叫等环境音。音频以短窗口在内存中推理，<strong>不录音、不保存原始音频、不上传</strong>。采集服务运行期间持续采集，关闭采集即停止；拒绝麦克风权限时仅使用摄像头。</li>
+    <li><strong>加速度计</strong>：用于判断行走/静止与手机俯仰，只在设备本地计算，不上传、不保存。</li>
+    <li><strong>本机诊断数据（可选，默认关闭）</strong>：帧时序 CSV、检测/场景/空间日志、问答耗时、TTS/滴声/音频诊断、数据飞轮缩略图与播报文本。默认关闭；可在「调试与调参」页打开。仅保存在应用沙箱，不上传；logs 根目录上限约 100 MB，飞轮按 7 天/500 MB 裁剪；同一页面「清空本机诊断数据」可一键删除。</li>
+  </ul>
+
+  <h2>二、权限使用说明</h2>
+  <table>
+    <tr><th>权限</th><th>用途</th><th>是否必需</th></tr>
+    <tr><td>CAMERA</td><td>拍摄前方画面，本地识别障碍</td><td>是（核心功能）</td></tr>
+    <tr><td>RECORD_AUDIO</td><td>本地识别环境声音事件</td><td>否（拒绝后仅视觉）</td></tr>
+    <tr><td>FOREGROUND_SERVICE / FOREGROUND_SERVICE_CAMERA</td><td>锁屏后继续取流</td><td>是（核心功能）</td></tr>
+    <tr><td>FOREGROUND_SERVICE_MICROPHONE</td><td>Android 14+ 锁屏后继续使用麦克风</td><td>否（与麦克风权限一致）</td></tr>
+    <tr><td>POST_NOTIFICATIONS</td><td>显示采集状态常驻通知</td><td>否（Android 13+）</td></tr>
+    <tr><td>INTERNET / ACCESS_NETWORK_STATE</td><td>仅在开启云端识别时访问网络</td><td>否</td></tr>
+    <tr><td>WAKE_LOCK</td><td>保持采集服务运行</td><td>是（核心功能）</td></tr>
+  </table>
+  <p>本应用不申请定位、通讯录、短信、存储读写等权限。</p>
+
+  <h2>三、第三方服务</h2>
+  <ul>
+    <li><strong>端侧推理</strong>：TensorFlow Lite（Google）与 ML Kit 中文 OCR（Google）在设备本地运行，不向 Google 发送画面。</li>
+    <li><strong>云端视觉识别（可选）</strong>：仅当您在「调试与调参」页开启「云端识别」并完成配置后，单次观察会把当前这一张 JPEG 照片发送给智谱（GLM-4V）。云端服务的处理受其隐私政策约束。默认关闭；关闭后不会上传任何照片。</li>
+    <li>本应用不接入广告、统计、推送 SDK，也不向第三方出售或共享您的信息。</li>
+  </ul>
+
+  <h2>四、数据存储与删除</h2>
+  <ul>
+    <li>不建立用户档案，不保存个人身份信息。</li>
+    <li>本机诊断数据默认关闭；开启后仅存于应用沙箱，可一键清空。</li>
+    <li>云端识别默认关闭；开启后上传的是单张照片，不在本地留存原图。</li>
+    <li>卸载应用或清除应用数据会删除所有本地数据。</li>
+  </ul>
+
+  <h2>五、未成年人保护</h2>
+  <p>本应用不面向未成年人单独提供服务，也不主动收集未成年人个人信息。</p>
+
+  <h2>六、政策更新</h2>
+  <p>若本政策发生变更，我们会在应用内或发布页面公示更新后的政策与生效日期。</p>
+
+  <h2>七、联系我们</h2>
+  <p>如对本隐私政策有疑问，请通过 GitHub Issues 联系我们：
+    <a href="https://github.com/zou080610/echopath-privacy/issues">github.com/zou080610/echopath-privacy/issues</a>。
+  </p>
+
+  <div class="note">
+    开发者：邹诗铜 &nbsp;|&nbsp; 应用：聆行 EchoPath（Android）<br>
+    本页面对应 1.7.8：本机诊断默认关闭、可一键清空；release 不内置云端 Key；云端上传默认关闭并需单独同意。
+  </div>
+
+  <footer>本页面托管于 GitHub Pages。上一版（鸿蒙）隐私政策见 <a href="index.html">index.html</a>。</footer>
+</div>
+</body>
+</html>
