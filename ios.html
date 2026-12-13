@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聆行（iOS）隐私政策</title>
+<meta name="description" content="聆行 EchoPath iOS 版隐私政策：相机、麦克风、运动数据均在设备本地处理，不收集、不上传、不跟踪。">
+<style>
+  :root { --fg:#1a1c1e; --muted:#5a6166; --accent:#0f766e; --bg:#f6f8f7; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+         line-height:1.75; }
+  .wrap { max-width:820px; margin:0 auto; padding:32px 20px 64px; }
+  header { border-bottom:2px solid var(--accent); padding-bottom:16px; margin-bottom:24px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  .meta { color:var(--muted); font-size:13px; }
+  h2 { font-size:19px; margin:32px 0 10px; color:var(--accent); }
+  p, li { font-size:15px; }
+  ul { padding-left:22px; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:14px; }
+  th, td { border:1px solid #d9e2df; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#e8eeec; }
+  .note { background:#fff; border-left:4px solid var(--accent); padding:12px 14px; border-radius:4px; }
+  a { color:var(--accent); }
+  footer { margin-top:40px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>聆行（iOS）隐私政策</h1>
+    <div class="meta">应用包名：com.lingxing.echopath &nbsp;|&nbsp; 版本：1.0.0（build 51） &nbsp;|&nbsp; 生效日期：2026-12-13</div>
+    <div class="meta" style="margin-top:8px">
+      <a href="index.html">鸿蒙版</a> &nbsp;|&nbsp; <a href="android.html">Android 版</a>
+    </div>
+  </header>
+
+  <p>聆行 EchoPath（以下简称“本应用”）尊重并保护用户隐私。本政策说明 iOS 版如何处理与您有关的信息。</p>
+
+  <div class="note">
+    <strong>结论：</strong>v1.0 完全在设备本地运行，<strong>不收集、不上传、不共享、不跟踪</strong>您的个人信息；
+    没有账号体系，不需要登录，也没有云端问答或第三方 AI 服务。
+  </div>
+
+  <h2>一、我们处理哪些信息</h2>
+  <ul>
+    <li><strong>相机画面</strong>：用于实时识别前方障碍物、台阶、可通行宽度，以及读取门牌/站牌文字。
+      画面在设备内存中完成检测、LiDAR 深度、场景分类和本地 OCR，处理完即丢弃；
+      <strong>不保存到相册、不上传服务器</strong>。</li>
+    <li><strong>麦克风音频</strong>：用于在设备本地识别车喇叭、警笛、狗叫、喊叫等环境声。
+      音频以短窗口在内存中推理，<strong>不录音、不保存原始音频、不上传</strong>。
+      拒绝麦克风权限时，视觉与 LiDAR 功能仍可使用。</li>
+    <li><strong>运动传感器</strong>：加速度计/陀螺仪用于判断行走、静止与手机姿态，
+      只在设备本地计算，不上传、不保存。</li>
+    <li><strong>本机诊断数据（可选）</strong>：应用会在自身沙箱内写入运行日志；
+      调试构建可保存少量诊断帧。Release 版不显示诊断按钮。数据仅保存在本机，
+      不会自动上传；卸载应用即删除。</li>
+  </ul>
+
+  <h2>二、权限使用说明</h2>
+  <table>
+    <tr><th>权限</th><th>用途</th><th>是否必需</th></tr>
+    <tr><td>相机</td><td>拍摄前方画面，本地识别障碍/台阶/文字</td><td>是（核心功能）</td></tr>
+    <tr><td>麦克风</td><td>本地识别环境声音事件</td><td>否（拒绝后仅视觉）</td></tr>
+    <tr><td>运动与健身</td><td>判断行走/静止，减少误播报</td><td>否（拒绝后可能误报增多）</td></tr>
+  </table>
+  <p>本应用不申请定位、通讯录、照片库、蓝牙外设等权限。</p>
+
+  <h2>三、第三方服务</h2>
+  <ul>
+    <li><strong>端侧推理</strong>：TensorFlow Lite / LiteRT 模型在本机运行；文字识别使用 Apple Vision；
+      运动使用 Apple CoreMotion。画面、音频和传感器数据不会发送给这些框架的提供方。</li>
+    <li>v1.0 <strong>不包含云端视觉问答</strong>，不调用智谱/OpenAI 等云端 AI，也不向第三方出售或共享信息。</li>
+    <li>本应用不接入广告、统计、推送 SDK。</li>
+  </ul>
+
+  <h2>四、数据存储与删除</h2>
+  <ul>
+    <li>不建立用户档案，不收集姓名、手机号、身份证号等信息。</li>
+    <li>运行日志/诊断数据仅存于应用沙箱，可在“文件”App 的聆行目录中查看或删除；卸载应用会删除全部本地数据。</li>
+    <li>v1.0 没有云端数据，因此不存在“云端删除”流程。</li>
+  </ul>
+
+  <h2>五、未成年人保护</h2>
+  <p>本应用不面向未成年人单独提供服务，也不主动收集未成年人个人信息。</p>
+
+  <h2>六、政策更新</h2>
+  <p>若本政策发生变更，我们会在应用内或本页面公示更新后的政策与生效日期。</p>
+
+  <h2>七、联系我们 / 支持</h2>
+  <p>如对本隐私政策或使用有疑问，请通过 GitHub Issues 联系我们：
+    <a href="https://github.com/zou080610/echopath-privacy/issues">github.com/zou080610/echopath-privacy/issues</a>。
+  </p>
+  <p class="meta">开发者：邹诗铜 &nbsp;|&nbsp; 应用：聆行 EchoPath（iOS）</p>
+
+  <footer>
+    本页面托管于 GitHub Pages。Android 版隐私政策见 <a href="android.html">android.html</a>；
+    鸿蒙版见 <a href="index.html">index.html</a>。
+  </footer>
+</div>
+</body>
+</html>
